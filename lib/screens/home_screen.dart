@@ -1,39 +1,46 @@
 import 'package:flutter/material.dart';
 
-import '../services/auth_service.dart';
-import 'splash_screen.dart';
+import 'map_screen.dart';
+import 'profile_screen.dart';
+import 'report_list_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final user = AuthService().currentUser;
-    final label = (user == null || user.isAnonymous)
-        ? 'Tamu (anonim)'
-        : (user.displayName ?? user.email ?? '');
+  State<HomeScreen> createState() => _HomeScreenState();
+}
 
+class _HomeScreenState extends State<HomeScreen> {
+  int _index = 0;
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Beranda')),
-      body: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text('Masuk sebagai: $label'),
-            const SizedBox(height: 16),
-            OutlinedButton(
-              onPressed: () async {
-                await AuthService().signOut();
-                if (!context.mounted) return;
-                Navigator.of(context).pushAndRemoveUntil(
-                  MaterialPageRoute(builder: (_) => const SplashScreen()),
-                  (route) => false,
-                );
-              },
-              child: const Text('Keluar'),
-            ),
-          ],
-        ),
+      body: IndexedStack(
+        index: _index,
+        children: const [MapScreen(), ReportListScreen(), ProfileScreen()],
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _index,
+        onDestinationSelected: (i) => setState(() => _index = i),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.map_outlined),
+            selectedIcon: Icon(Icons.map),
+            label: 'Peta',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.list_alt_outlined),
+            selectedIcon: Icon(Icons.list_alt),
+            label: 'Daftar',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profil',
+          ),
+        ],
       ),
     );
   }
