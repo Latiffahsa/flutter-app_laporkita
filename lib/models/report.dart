@@ -1,7 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-
 import '../core/theme.dart';
+
+class StatusStep {
+  final String label;
+  final DateTime? at;
+  StatusStep({required this.label, this.at});
+}
 
 class Report {
   final String id;
@@ -17,6 +22,8 @@ class Report {
   final double lng;
   final int upvotes;
   final DateTime? createdAt;
+  final String? photoBase64;
+  final List<StatusStep> history;
 
   Report({
     required this.id,
@@ -32,10 +39,21 @@ class Report {
     required this.lng,
     required this.upvotes,
     required this.createdAt,
+    required this.photoBase64,
+    required this.history,
   });
 
   factory Report.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data() ?? {};
+    final rawHistory = (d['history'] as List?) ?? [];
+    final history = rawHistory
+        .whereType<Map>()
+        .map((m) => StatusStep(
+              label: (m['label'] ?? '').toString(),
+              at: (m['at'] as Timestamp?)?.toDate(),
+            ))
+        .toList();
+
     return Report(
       id: doc.id,
       title: d['title'] ?? '',
@@ -50,6 +68,8 @@ class Report {
       lng: (d['lng'] ?? 0).toDouble(),
       upvotes: (d['upvotes'] ?? 0).toInt(),
       createdAt: (d['createdAt'] as Timestamp?)?.toDate(),
+      photoBase64: d['photoBase64'] as String?,
+      history: history,
     );
   }
 
@@ -66,6 +86,9 @@ class Report {
     if (status == 'dijadwalkan') return 'Dijadwalkan';
     return 'Terkirim';
   }
+
+  String get reporterLabel =>
+      (anonymous || reporterName.isEmpty) ? 'anonim' : reporterName;
 }
 
 String timeAgo(DateTime? t) {
@@ -76,4 +99,16 @@ String timeAgo(DateTime? t) {
   if (d.inDays < 1) return '${d.inHours} jam lalu';
   if (d.inDays < 7) return '${d.inDays} hari lalu';
   return '${(d.inDays / 7).floor()} minggu lalu';
+}
+
+const _bulan = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
+  'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'
+];
+
+String formatDate(DateTime? t) {
+  if (t == null) return '';
+  final h = t.hour.toString().padLeft(2, '0');
+  final m = t.minute.toString().padLeft(2, '0');
+  return '${t.day} ${_bulan[t.month - 1]} ${t.year}, $h:$m';
 }

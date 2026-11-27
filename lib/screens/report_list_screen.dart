@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'report_detail_screen.dart';
 import '../core/theme.dart';
 import '../models/report.dart';
 import '../services/report_service.dart';
@@ -97,7 +98,16 @@ class _ReportListScreenState extends State<ReportListScreen> {
                   padding: const EdgeInsets.all(16),
                   itemCount: items.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 10),
-                  itemBuilder: (_, i) => ReportCard(report: items[i]),
+                  itemBuilder: (_, i) => ReportCard(
+                    report: items[i],
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            ReportDetailScreen(reportId: items[i].id),
+                      ),
+                    ),
+                  ),
                 );
               },
             ),

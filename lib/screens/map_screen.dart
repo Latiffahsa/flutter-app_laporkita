@@ -1,4 +1,5 @@
 import 'report_form_screen.dart';
+import 'report_detail_screen.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -103,7 +104,16 @@ class _MapScreenState extends State<MapScreen> {
                 left: 16,
                 right: 16,
                 bottom: 16,
-                child: ReportCard(report: _selected!),
+                child: ReportCard(
+                  report: _selected!,
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) =>
+                          ReportDetailScreen(reportId: _selected!.id),
+                    ),
+                  ),
+                ),
               ),
           ],
         );
