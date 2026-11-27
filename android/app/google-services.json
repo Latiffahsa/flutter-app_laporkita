@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "20374458672",
+    "project_id": "laporkita-2328a",
+    "storage_bucket": "laporkita-2328a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:20374458672:android:3ae3828f9352caa6bbf8f5",
+        "android_client_info": {
+          "package_name": "com.example.app_laporkita"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC61N-XQatj_Zv_hCcmLdv2YYbjtwFNf5Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
