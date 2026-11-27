@@ -1,3 +1,5 @@
+import 'report_form_screen.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -79,9 +81,19 @@ class _MapScreenState extends State<MapScreen> {
               right: 16,
               bottom: _selected == null ? 24 : 130,
               child: FloatingActionButton.extended(
-                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Form lapor menyusul.')),
-                ),
+                onPressed: () async {
+                  final ok = await Navigator.push<bool>(
+                    context,
+                    MaterialPageRoute(builder: (_) => const ReportFormScreen()),
+                  );
+                  if (ok == true && context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Laporan berhasil dikirim.'),
+                      ),
+                    );
+                  }
+                },
                 icon: const Icon(Icons.add),
                 label: const Text('Lapor'),
               ),
