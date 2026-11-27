@@ -1,3 +1,5 @@
+import 'login_screen.dart';
+
 import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
@@ -73,7 +75,10 @@ class SplashScreen extends StatelessWidget {
                         foregroundColor: AppColors.primary,
                         textStyle: const TextStyle(fontWeight: FontWeight.w600),
                       ),
-                      onPressed: () {},
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const LoginScreen()),
+                      ),
                       child: const Text('Masuk'),
                     ),
                   ),
@@ -87,7 +92,10 @@ class SplashScreen extends StatelessWidget {
                         side: const BorderSide(color: Colors.white54),
                         textStyle: const TextStyle(fontWeight: FontWeight.w600),
                       ),
-                      onPressed: () {},
+                      onPressed: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const LoginScreen()),
+                      ),
                       child: const Text('Lanjut sebagai tamu'),
                     ),
                   ),
